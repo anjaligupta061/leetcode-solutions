@@ -23,23 +23,46 @@ class Solution {
     public int maxProfit(int[] arr, int fee) {
         int n = arr.length;
 
-        long[][] dp = new long[n+1][2];
+        // long[][] dp = new long[n+1][2];
+
+        // for(int i = n-1; i >= 0; i--) {
+
+        // // canBuy = 1
+        //     long buy = -arr[i] + dp[i+1][0];
+        //     long skip = dp[i+1][1];
+
+        //     dp[i][1] = Math.max(buy, skip);
+
+        //     // canBuy = 0
+        //     long sell = (arr[i] - fee) + dp[i+1][1];
+        //     long hold = dp[i+1][0];
+
+        //     dp[i][0] = Math.max(sell, hold);
+        // }
+
+        // return (int)dp[0][1];
+
+        long[] ahead = new long[2];
 
         for(int i = n-1; i >= 0; i--) {
 
-        // canBuy = 1
-            long buy = -arr[i] + dp[i+1][0];
-            long skip = dp[i+1][1];
+            long[] curr = new long[2];
 
-            dp[i][1] = Math.max(buy, skip);
+            // canBuy = 1
+            long buy = -arr[i] + ahead[0];
+            long skip = ahead[1];
+
+            curr[1] = Math.max(buy, skip);
 
             // canBuy = 0
-            long sell = (arr[i] - fee) + dp[i+1][1];
-            long hold = dp[i+1][0];
+            long sell = (arr[i] - fee) + ahead[1];
+            long hold = ahead[0];
 
-            dp[i][0] = Math.max(sell, hold);
+            curr[0] = Math.max(sell, hold);
+
+            ahead = curr;
         }
 
-        return (int)dp[0][1];
+        return (int)ahead[1];
     }
 }
