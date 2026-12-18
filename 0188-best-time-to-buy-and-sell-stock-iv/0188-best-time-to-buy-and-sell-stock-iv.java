@@ -21,11 +21,18 @@ class Solution {
 
         long[][][] dp = new long[n+1][2][k+1];
 
-        for(int i=0;i<n;i++){
-            for(int canBuy=0;canBuy<2;canBuy++){
-                Arrays.fill(dp[i][canBuy], -1);
+       for(int i=n-1;i>=0;i--){
+            for(int cap = 1;cap<=k;cap++){
+                long buy = -arr[i] + dp[i+1][0][cap];
+                long skip = 0 + dp[i+1][1][cap];
+                dp[i][1][cap] = Math.max(buy, skip);
+
+                long sell = arr[i] + dp[i+1][1][cap-1];
+                long hold = 0 + dp[i+1][0][cap];
+                dp[i][0][cap] = Math.max(sell, hold);
             }
         }
-        return (int)f(0,1,k,arr,dp);
+
+        return (int)dp[0][1][k];
     }
 }
