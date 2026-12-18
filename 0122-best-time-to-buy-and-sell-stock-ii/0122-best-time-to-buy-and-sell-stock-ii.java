@@ -21,24 +21,26 @@ class Solution {
     }
     public int maxProfit(int[] prices) {
         int n = prices.length;
-        long[][] dp = new long[n+1][2];
+        
+        long[] ahead = new long[2];
 
         for(int i = n-1;i>=0;i--){
-            for(int j=0;j<=1;j++){
+            long[] curr = new long[2];
                 //can buy
-                long buy = -prices[i] + dp[i+1][0];
-                long skip = 0 + dp[i+1][1];
+            long buy = -prices[i] + ahead[0];
+            long skip = 0 + ahead[1];
 
-                dp[i][1] = Math.max(buy, skip);
+            curr[1] = Math.max(buy, skip);
 
-                //can't buy
-                long sell = prices[i] + dp[i+1][1];
-                long hold = 0 + dp[i+1][0];
+            //can't buy
+            long sell = prices[i] + ahead[1];
+            long hold = 0 + ahead[0];
 
-                dp[i][0] = Math.max(sell, hold);
-            }
+            curr[0] = Math.max(sell, hold);
+            
+            ahead = curr;
         }
 
-        return (int)dp[0][1];
+        return (int)ahead[1];
     }
 }
