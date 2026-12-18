@@ -21,11 +21,24 @@ class Solution {
     }
     public int maxProfit(int[] prices) {
         int n = prices.length;
-        long[][] dp = new long[n][2];
+        long[][] dp = new long[n+1][2];
 
-        for(int i = 0;i<n;i++){
-            Arrays.fill(dp[i], -1);
+        for(int i = n-1;i>=0;i--){
+            for(int j=0;j<=1;j++){
+                //can buy
+                long buy = -prices[i] + dp[i+1][0];
+                long skip = 0 + dp[i+1][1];
+
+                dp[i][1] = Math.max(buy, skip);
+
+                //can't buy
+                long sell = prices[i] + dp[i+1][1];
+                long hold = 0 + dp[i+1][0];
+
+                dp[i][0] = Math.max(sell, hold);
+            }
         }
-        return (int)solve(0,1,prices, dp);
+
+        return (int)dp[0][1];
     }
 }
