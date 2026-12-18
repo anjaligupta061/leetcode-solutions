@@ -22,24 +22,46 @@ class Solution {
         }
     }
     public int maxProfit(int[] prices) {
+        // int n = prices.length;
+
+        // long[][][] dp = new long[n+1][2][3];
+
+        // for(int i = n-1;i>=0;i--){
+        //     for(int cap = 1;cap<=2;cap++){
+        //         long buy = -prices[i] + dp[i+1][0][cap];
+        //         long skip = 0 + dp[i+1][1][cap];
+
+        //         dp[i][1][cap] = Math.max(buy, skip);
+
+        //         long sell = prices[i] + dp[i+1][1][cap-1];
+        //         long hold = 0 + dp[i+1][0][cap];
+
+        //         dp[i][0][cap] = Math.max(sell, hold);
+        //     }
+        // }
+
+        // return (int)dp[0][1][2];
+
         int n = prices.length;
 
-        long[][][] dp = new long[n+1][2][3];
+        long[][]ahead = new long[2][3];
 
         for(int i = n-1;i>=0;i--){
+            long[][]curr = new long[2][3];
             for(int cap = 1;cap<=2;cap++){
-                long buy = -prices[i] + dp[i+1][0][cap];
-                long skip = 0 + dp[i+1][1][cap];
+                long buy = -prices[i] + ahead[0][cap];
+                long skip = 0 + ahead[1][cap];
 
-                dp[i][1][cap] = Math.max(buy, skip);
+                curr[1][cap] = Math.max(buy, skip);
 
-                long sell = prices[i] + dp[i+1][1][cap-1];
-                long hold = 0 + dp[i+1][0][cap];
+                long sell = prices[i] + ahead[1][cap-1];
+                long hold = 0 + ahead[0][cap];
 
-                dp[i][0][cap] = Math.max(sell, hold);
+                curr[0][cap] = Math.max(sell, hold);
             }
+            ahead = curr;
         }
 
-        return (int)dp[0][1][2];
+        return (int)ahead[1][2];
     }
 }
