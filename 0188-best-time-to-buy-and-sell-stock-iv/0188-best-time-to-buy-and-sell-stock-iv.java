@@ -19,20 +19,39 @@ class Solution {
     public int maxProfit(int k, int[] arr) {
         int n = arr.length;
 
-        long[][][] dp = new long[n+1][2][k+1];
+    //     long[][][] dp = new long[n+1][2][k+1];
 
-       for(int i=n-1;i>=0;i--){
+    //    for(int i=n-1;i>=0;i--){
+    //         for(int cap = 1;cap<=k;cap++){
+    //             long buy = -arr[i] + dp[i+1][0][cap];
+    //             long skip = 0 + dp[i+1][1][cap];
+    //             dp[i][1][cap] = Math.max(buy, skip);
+
+    //             long sell = arr[i] + dp[i+1][1][cap-1];
+    //             long hold = 0 + dp[i+1][0][cap];
+    //             dp[i][0][cap] = Math.max(sell, hold);
+    //         }
+    //     }
+
+    //     return (int)dp[0][1][k];
+
+        long[][] ahead = new long[2][k+1];
+ 
+        for(int i=n-1;i>=0;i--){
+            long[][] curr = new long[2][k+1];
+
             for(int cap = 1;cap<=k;cap++){
-                long buy = -arr[i] + dp[i+1][0][cap];
-                long skip = 0 + dp[i+1][1][cap];
-                dp[i][1][cap] = Math.max(buy, skip);
+                long buy = -arr[i] + ahead[0][cap];
+                long skip = 0 + ahead[1][cap];
+                curr[1][cap] = Math.max(buy, skip);
 
-                long sell = arr[i] + dp[i+1][1][cap-1];
-                long hold = 0 + dp[i+1][0][cap];
-                dp[i][0][cap] = Math.max(sell, hold);
+                long sell = arr[i] + ahead[1][cap-1];
+                long hold = 0 + ahead[0][cap];
+                curr[0][cap] = Math.max(sell, hold);
             }
+            ahead = curr;
         }
 
-        return (int)dp[0][1][k];
+        return (int)ahead[1][k];
     }
 }
