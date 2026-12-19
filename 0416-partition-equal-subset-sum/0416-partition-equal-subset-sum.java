@@ -16,13 +16,26 @@ class Solution {
     public boolean isSubsetSum(int[] nums, int target){
         int n = nums.length;
 
-        int[][] dp = new int[n][target+1];
+        boolean[][] dp = new boolean[n][target+1];
 
         for(int i=0;i<n;i++){
-            Arrays.fill(dp[i], -1);
+            dp[i][0] = true;
         }
 
-        return solve(n-1,nums,target,dp);
+        if(nums[0] <= target){
+            dp[0][nums[0]] = true;
+        }
+
+        for(int i=1;i<n;i++){
+            for(int k=1;k<=target;k++){
+                boolean skip = dp[i-1][k];
+                boolean take = false;
+                if(nums[i] <= k) take = dp[i-1][k-nums[i]];
+
+                dp[i][k] = skip || take;
+            }
+        }
+        return dp[n-1][target];
     }
     public boolean canPartition(int[] nums) {
         int n = nums.length;
