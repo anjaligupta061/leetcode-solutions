@@ -8,7 +8,7 @@ public:
 
         stack<int> st;
 
-        //NEXT SMALLER ELEMENT;
+        // NEXT SMALLER ELEMENT;
         for (int i = n - 1; i >= 0; i--) {
             while (!st.empty() && nums[st.top()] >= nums[i]) {
                 st.pop();
@@ -22,11 +22,11 @@ public:
             st.push(i);
         }
 
-        //EMPTYING THE STACK
+        // EMPTYING THE STACK
         while (!st.empty())
             st.pop();
 
-        //PREVIOUS SMALLER OR EQUAL ELEMENT
+        // PREVIOUS SMALLER OR EQUAL ELEMENT
         for (int i = 0; i < n; i++) {
             while (!st.empty() && nums[st.top()] > nums[i]) {
                 st.pop();
@@ -63,7 +63,7 @@ public:
 
         stack<int> st;
 
-        //NEXT GREATER ELEMENT;
+        // NEXT GREATER ELEMENT;
         for (int i = n - 1; i >= 0; i--) {
             while (!st.empty() && nums[st.top()] <= nums[i]) {
                 st.pop();
@@ -77,11 +77,11 @@ public:
             st.push(i);
         }
 
-        //EMPTYING THE STACK
+        // EMPTYING THE STACK
         while (!st.empty())
             st.pop();
 
-        //PREVIOUS GREATER OR EQUAL ELEMENT
+        // PREVIOUS GREATER OR EQUAL ELEMENT
         for (int i = 0; i < n; i++) {
             while (!st.empty() && nums[st.top()] < nums[i]) {
                 st.pop();
