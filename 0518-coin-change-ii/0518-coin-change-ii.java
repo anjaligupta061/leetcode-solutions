@@ -15,9 +15,23 @@ class Solution {
     public int change(int amount, int[] coins) {
         int n = coins.length;
         int[][] dp = new int[n][amount+1];
-        for(int i=0;i<n;i++){
-            Arrays.fill(dp[i],-1);
+        for(int sum=0;sum<=amount;sum++){
+            if(sum % coins[0] == 0){
+                dp[0][sum] = 1;
+            }
+            else{
+                dp[0][sum] = 0;
+            }
         }
-        return solve(n-1,coins,amount,dp);
+
+        for(int i=1;i<n;i++){
+            for(int sum=0;sum<=amount;sum++){
+                int skip = dp[i-1][sum];
+                int pick = 0;
+                if(coins[i] <= sum) pick = dp[i][sum-coins[i]];
+                dp[i][sum] = skip + pick;
+            }
+        }
+        return dp[n-1][amount];
     }
 }
